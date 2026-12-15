@@ -24,10 +24,14 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Install Android SDK packages
+      - name: Configure preinstalled Android SDK
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "/usr/local/lib/android/sdk/platform-tools" >> "$GITHUB_PATH"
+          echo "Installed Android platforms:"
+          ls -1 /usr/local/lib/android/sdk/platforms
+          echo "Installed Android build tools:"
+          ls -1 /usr/local/lib/android/sdk/build-tools
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
