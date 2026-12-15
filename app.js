@@ -136,7 +136,7 @@ form.addEventListener("submit", async function (event) {
     if (error.status === 404) setMessage("Публичный Minecraft-профиль с таким ником не найден. Проверь написание.", "error");
     else if (error.status === 429) setMessage("Слишком много запросов. Подожди немного и повтори.", "error");
     else if (error.status === 503 || error.status === 502) setMessage("Источник профиля временно недоступен. Повтори попытку позже.", "error");
-    else setMessage("Не удалось связаться с API профиля. Убедись, что проект развёрнут на Cloudflare Pages и функция /api/profile доступна.", "error");
+    else setMessage("Не удалось связаться с API профиля. Статическая версия на GitHub Pages не поддерживает серверный API профилей. Поиск по импортированным и опубликованным серверным записям остаётся доступен.", "error");
   } finally { setLoading(false); }
 });
 
@@ -196,7 +196,7 @@ csvInput.addEventListener("change", async function () {
 
 async function loadDataset() {
   try {
-    const response = await fetch("/data/records.json", { cache: "no-store" });
+    const response = await fetch("./data/records.json", { cache: "no-store" });
     if (response.ok) {
       const data = await response.json();
       officialRecords = Array.isArray(data.records) ? data.records : [];
