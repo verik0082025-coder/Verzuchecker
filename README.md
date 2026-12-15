@@ -10,6 +10,7 @@
 - Поиск точных совпадений по `data/records.json`.
 - Импорт CSV в браузер. Импортированные записи остаются в localStorage этого браузера.
 - Адаптивный интерфейс для телефона и ПК.
+- Сборка статических файлов в `dist/` и команда проверки синтаксиса JS.
 
 ## Важно о данных
 
@@ -24,11 +25,12 @@ Mojang больше не предоставляет старый публичн�
 1. Открой Cloudflare Dashboard → **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**.
 2. Подключи GitHub и выбери репозиторий `verik0082025-coder/Verzuchecker`.
 3. Framework preset: **None**.
-4. Build command оставь пустым.
-5. Build output directory укажи `.` (корень репозитория).
-6. Нажми **Save and Deploy**.
+4. Build command: `npm run build`.
+5. Build output directory: `dist`.
+6. Production branch: `main`.
+7. Нажми **Save and Deploy**.
 
-Cloudflare Pages обнаружит `functions/api/profile/[name].js`. После публикации маршрут `/api/profile/Notch` будет делать запрос к публичному API профилей на серверной стороне. Git-интеграция Pages поддерживает автоматический деплой новых коммитов из GitHub.
+Cloudflare Pages обнаружит `functions/api/profile/[name].js` в корне репозитория. После публикации маршрут `/api/profile/Notch` будет делать запрос к публичному API профилей на серверной стороне. После подключения GitHub новые коммиты смогут автоматически развёртываться в Pages.
 
 ## CSV
 
@@ -43,6 +45,14 @@ Notch,Example Server,Official public stats,2024-01-01,2024-02-01,https://example
 
 Обязательные поля: `nickname` и `server`. Остальные необязательны. CSV импортируется локально в браузер, максимум 2 МБ.
 
+## Команды
+
+```bash
+npm run build
+npm run check
+npx wrangler pages dev dist
+```
+
 ## Структура
 
 - `index.html` — интерфейс.
@@ -50,11 +60,4 @@ Notch,Example Server,Official public stats,2024-01-01,2024-02-01,https://example
 - `app.js` — поиск, CSV-импорт и отображение.
 - `functions/api/profile/[name].js` — серверная функция для публичного API профилей.
 - `data/records.json` — основной набор серверных записей.
-
-## Локальная проверка
-
-Для проверки Pages Function используй Wrangler Pages Dev из корня проекта:
-
-```bash
-npx wrangler pages dev .
-```
+- `build.mjs` — сборка файлов сайта в `dist/`.
