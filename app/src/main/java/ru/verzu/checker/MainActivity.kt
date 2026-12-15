@@ -31,7 +31,7 @@ class MainActivity : Activity() {
         root.addView(brand, LinearLayout.LayoutParams(-1, 64))
         val subtitle = TextView(this).apply { text = "MINECRAFT JAVA PROFILE LOOKUP"; textSize = 11f; gravity = Gravity.CENTER; setTextColor(Color.LTGRAY) }
         root.addView(subtitle, LinearLayout.LayoutParams(-1, 34))
-        input = EditText(this).apply { hint = "Введите ник, например Steve"; singleLine = true; setTextColor(Color.WHITE); setHintTextColor(Color.GRAY); setPadding(16, 12, 16, 12); setBackgroundColor(Color.rgb(28, 29, 34)); filters = arrayOf(android.text.InputFilter.LengthFilter(16)) }
+        input = EditText(this).apply { hint = "Введите ник, например Steve"; setSingleLine(true); setTextColor(Color.WHITE); setHintTextColor(Color.GRAY); setPadding(16, 12, 16, 12); setBackgroundColor(Color.rgb(28, 29, 34)); filters = arrayOf(android.text.InputFilter.LengthFilter(16)) }
         val inputParams = LinearLayout.LayoutParams(-1, 58); inputParams.topMargin = 26; root.addView(input, inputParams)
         search = Button(this).apply { text = "ПРОВЕРИТЬ"; setTextColor(Color.WHITE); setBackgroundTintList(android.content.res.ColorStateList.valueOf(red)); setOnClickListener { lookup() } }
         val btnParams = LinearLayout.LayoutParams(-1, 54); btnParams.topMargin = 14; root.addView(search, btnParams)
