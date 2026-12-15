@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="VERZU CHECKER — поиск Minecraft-профиля и серверных записей из разрешённых источников.">
+<title>VERZU CHECKER</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">V</span><span class="brand-name">VERZU<span>CHECKER</span></span></a><div class="top-status"><span class="status-dot"></span> SYSTEM ONLINE</div></header>
+<main class="shell">
+<section class="hero"><div class="eyebrow"><span></span> MINECRAFT INTELLIGENCE</div><h1>Ищи. Проверяй.<br><em>Сопоставляй.</em></h1><p class="hero-copy">Проверка Minecraft-профиля и поиск совпадений в доступных серверных записях.</p></section>
+<section class="search-panel panel">
+<div class="panel-heading"><div><div class="section-kicker">01 / PLAYER LOOKUP</div><h2>Поиск игрока</h2></div><span class="chip">JAVA EDITION</span></div>
+<form id="search-form" class="search-form"><label class="sr-only" for="nickname">Minecraft-ник</label><div class="search-input-wrap"><span class="input-prefix">@</span><input id="nickname" name="nickname" type="text" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Например, Notch" required><button id="search-button" type="submit"><span>ПРОВЕРИТЬ</span><b>↗</b></button></div></form>
+<p class="input-hint">От 3 до 16 символов · латиница, цифры и _</p><div id="search-message" class="message" role="status" aria-live="polite"></div></section>
+<section id="profile-section" class="profile-section panel hidden" aria-live="polite"><div class="panel-heading"><div><div class="section-kicker">02 / PROFILE</div><h2>Профиль игрока</h2></div><span class="chip chip-success">MOJANG API</span></div><div id="profile-card"></div></section>
+<section class="database-section panel"><div class="panel-heading"><div><div class="section-kicker">03 / SERVER RECORDS</div><h2>Совпадения в базах</h2></div><span id="record-count" class="chip">0 ЗАПИСЕЙ</span></div>
+<div class="database-toolbar"><div class="database-note"><span class="database-icon">⌕</span><span>Поиск по серверным записям из проверенных открытых источников.</span></div><label class="upload-button" for="csv-file">＋ ИМПОРТ CSV</label><input id="csv-file" type="file" accept=".csv,text/csv" class="sr-only"></div>
+<div id="records-results" class="records-results empty-state"><div class="empty-symbol">⌕</div><strong>Ожидание поиска</strong><span>Введите Minecraft-ник, чтобы проверить доступные записи.</span></div><p class="database-footnote">Импортированный CSV сохраняется только в этом браузере. В общую базу сайта он не отправляется.</p></section>
+<section class="sources-strip"><div><span class="source-led"></span><span>PROFILE SOURCE</span><strong>MOJANG / MINECRAFT SERVICES</strong></div><div><span class="source-led source-led-muted"></span><span>RECORDS</span><strong>VERZU DATASET</strong></div></section>
+<footer class="footer"><span>VERZU CHECKER <span class="muted">/ BUILD 0.1.0</span></span><span>Публичные профили · разрешённые наборы данных</span></footer>
+</main></body></html>
