@@ -1,0 +1,13 @@
+{
+  "name": "verzu-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node --check app.js && node --check functions/api/profile/[name].js && node --check build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
